@@ -1,136 +1,216 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>수업 준비 단계 AI 실천 기준 델파이</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-body{margin:0;background:#fff;color:#111;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.65}
-main{max-width:920px;margin:0 auto;padding:40px 24px 80px}
-header{border-bottom:2px solid #111;padding-bottom:14px;margin-bottom:28px}
-header p{margin:0;color:#555;font-size:14px}
-h1{font-size:28px;margin:6px 0 4px}
-h2{font-size:20px;border-left:5px solid #111;padding-left:10px;margin:40px 0 14px}
-h3{font-size:16px;margin:22px 0 8px}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:6px 0 10px}
-th,td{border:1px solid #888;padding:7px 9px;vertical-align:top}
-th{background:#eee;font-weight:700}
+:root{--ink:#1c2230;--sub:#5b6474;--line:#d5dae2;--navy:#23407a;--sky:#e8eef8;--warn:#b4541f;--bg:#fbfcfd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,'Malgun Gothic',sans-serif;line-height:1.7;font-size:16px}
+main{max-width:980px;margin:0 auto;padding:48px 22px 90px}
+a{color:var(--navy)}
+header{margin-bottom:44px}
+.org{font-size:14px;color:var(--sub);margin:0}
+h1{font-size:34px;line-height:1.3;margin:8px 0 14px;letter-spacing:-.5px}
+.lead{max-width:68ch;color:#333;margin:0}
+.team{margin-top:14px;font-size:14px;color:var(--sub)}
+h2{font-size:23px;margin:64px 0 6px;letter-spacing:-.3px}
+.h2sub{color:var(--sub);margin:0 0 20px;max-width:68ch}
+h3{font-size:18px;margin:0 0 6px}
+/* 델파이 흐름 */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:10px 0 8px;position:relative}
+.step{padding:14px 12px 12px;border-top:4px solid var(--navy);background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step:first-child{border-left:1px solid var(--line)}
+.step .n{font-weight:800;color:var(--navy);font-size:15px}
+.step b{display:block;font-size:15.5px;margin:2px 0 4px}
+.step p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.55}
+.step.loop{border-top-color:var(--warn)}
+.step.loop .n{color:var(--warn)}
+.loopnote{font-size:14px;color:var(--warn);margin:6px 0 0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.fact{background:#fff;border:1px solid var(--line);padding:14px}
+.fact span{display:block;font-size:13px;color:var(--sub)}
+.fact strong{font-size:17px}
+/* 합의 기준 그림 */
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.rulebox{background:#fff;border:1px solid var(--line);padding:16px}
+.rulebox h3{font-size:16px}
+/* 점 그래프 */
+.scale{position:relative;height:52px;margin:4px 0}
+.scale .axis{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
+.scale .ok{position:absolute;top:8px;height:30px;background:var(--sky);border-left:2px dashed var(--navy)}
+.scale .tick{position:absolute;top:36px;font-size:11.5px;color:var(--sub);transform:translateX(-50%)}
+.dot{position:absolute;top:12px;width:22px;height:22px;border-radius:50%;transform:translateX(-50%);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #0002}
+.p1{background:#23407a}.p2{background:#3f8a6b}.p3{background:#b4541f}.p4{background:#7a4fa0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin:4px 0 18px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.topic{background:#fff;border:1px solid var(--line);margin:0 0 22px}
+.topic>.hd{padding:16px 20px 4px}
+.topic>.hd p{margin:0;color:var(--sub);font-size:14.5px}
+.rounds{padding:4px 20px 8px}
+.rnd{display:grid;grid-template-columns:120px 1fr 150px;gap:14px;align-items:center;border-top:1px solid #eef0f3;padding:8px 0}
+.rnd .lab{font-size:13.5px;line-height:1.45}
+.rnd .lab b{display:block;font-size:14px}
+.rnd .q{font-size:13px;color:var(--sub);grid-column:2/3;margin-top:-6px}
+.stat{font-size:13px;line-height:1.5;text-align:right}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:3px;margin-bottom:2px}
+.b-ok{background:var(--navy);color:#fff}.b-no{background:#fff;color:var(--warn);border:1px solid var(--warn)}.b-del{background:#eee;color:#555}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 20px 6px;border-top:1px solid #eef0f3}
+.voice{font-size:14px;line-height:1.6;padding-left:10px;border-left:3px solid var(--line)}
+.voice b{font-size:13px}
+.conc{margin:6px 20px 16px;padding:10px 14px;background:var(--sky);font-size:14.5px}
+/* 통계 */
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+th,td{border:1px solid var(--line);padding:7px 8px}
+th{background:#f1f3f7;font-weight:700}
 td.c,th.c{text-align:center;white-space:nowrap}
-.ok{font-weight:700}
-ol.flow{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-ol.flow li{border:1px solid #888;padding:10px;font-size:14px;background:#fafafa}
-ol.flow b{display:block;font-size:13px;color:#555}
-.voice{border:1px solid #bbb;margin:10px 0;padding:12px 14px}
-.voice h3{margin:0 0 6px}
-.voice ul{margin:4px 0;padding-left:18px;font-size:14.5px}
-.voice .r{margin-top:6px;font-size:14.5px}
-.check{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.check img{width:100%;border:1px solid #ccc}
-footer{margin-top:50px;border-top:1px solid #aaa;padding-top:10px;font-size:13px;color:#666}
-@media(max-width:720px){ol.flow{grid-template-columns:1fr}.check{grid-template-columns:1fr}}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 18px}
+.term{background:#fff;border:1px solid var(--line);padding:12px 14px;font-size:14px;line-height:1.6}
+.term b{display:block;font-size:15px}
+.term small{color:var(--sub)}
+.scroll{overflow-x:auto}
+/* 체크리스트 */
+.ck{display:grid;grid-template-columns:150px 1fr;background:#fff;border:1px solid var(--line);margin-bottom:-1px}
+.ck .area{background:var(--sky);font-weight:800;color:var(--navy);padding:14px;display:flex;align-items:center}
+.ck ul{list-style:none;margin:0;padding:6px 14px}
+.ck li label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer;font-size:15.5px}
+.ck li+li{border-top:1px solid #eef0f3}
+.ck input{width:19px;height:19px;margin-top:4px;accent-color:var(--navy);flex:none}
+.ck input:checked+span{color:var(--sub);text-decoration:line-through}
+.prog{margin:10px 0 14px;font-size:15px}
+.bar{height:8px;background:#e4e8ef;margin-top:6px}.bar div{height:8px;background:var(--navy);width:0;transition:width .3s}
+.limits li{margin-bottom:4px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--sub)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.facts,.terms{grid-template-columns:1fr 1fr}.rule,.voices{grid-template-columns:1fr}.rnd{grid-template-columns:1fr}.stat{text-align:left}.ck{grid-template-columns:1fr}h1{font-size:27px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
-<header><p>AI 교육 실천 선언 및 현장 연구 워크숍 · 읽걷쓰 AI 기준안</p>
-<h1>수업 준비 단계 AI 실천 기준 델파이</h1>
-<p>2026. 12. 9. · 수업 준비 모둠(김도용, 김하림, 이화수, 최보인)</p></header>
 
-<h2>1. 개요</h2>
-<table>
-<tr><th style="width:150px">목적</th><td>AI 수업 준비 단계에서 교사가 확인할 실천 기준(체크리스트) 합의</td></tr>
-<tr><th>방법</th><td>수정 델파이(실시간, 대화방 진행)</td></tr>
-<tr><th>패널</th><td>초등교사 4명</td></tr>
-<tr><th>진행 시간</th><td>16:21~16:49 (약 30분)</td></tr>
-<tr><th>평정 도구</th><td>적절성 5점 척도(5 그대로 사용 ~ 1 삭제), 3점 이하는 이유 서술</td></tr>
-<tr><th>합의 기준</th><td>패널 전원 4점 이상</td></tr>
-<tr><th>초안</th><td>AI로 작성한 7문항(실천 기준안 1, 확인 질문 3, 행동 지표 3) — 학교, 동학년, 시설·환경 영역</td></tr>
-</table>
+<header>
+<p class="org">AI 교육 실천 선언 및 현장 연구 워크숍 / 읽걷쓰 AI 기준안</p>
+<h1>수업 준비 단계 AI 실천 기준<br>델파이로 정하기</h1>
+<p class="lead">AI 수업을 하기 전에 교사가 무엇을 확인해야 하는지, 초등교사 네 명이 델파이 방법으로 의견을 모았습니다. 이 페이지는 델파이가 어떻게 진행되는지와 실제로 점수가 어떻게 모였는지를 함께 보여 줍니다.</p>
+<p class="team">수업 준비 모둠: 김도용, 김하림, 이화수, 최보인 / 2026년 12월 9일</p>
+</header>
 
-<h2>2. 절차</h2>
-<ol class="flow">
-<li><b>1단계</b>초안 7문항 제시</li>
-<li><b>2단계</b>1차 평정과 이유 서술</li>
-<li><b>3단계</b>결과 공유, 재검토 문항 수정</li>
-<li><b>4단계</b>2차 평정(문항별 대화방 진행)</li>
-<li><b>5단계</b>체크리스트 17개 검토, 11개 확정</li>
-</ol>
+<section>
+<h2>델파이는 이렇게 진행합니다</h2>
+<p class="h2sub">전문가 여러 명이 따로 점수를 매기고, 결과를 함께 본 뒤 고쳐서 다시 매깁니다. 이 과정을 의견이 모일 때까지 되풀이합니다. 목소리가 큰 사람 쪽으로 쏠리지 않아 기준이나 지표를 만들 때 많이 씁니다.</p>
+<div class="flow">
+<div class="step"><span class="n">1</span><b>초안 만들기</b><p>평가받을 문항을 준비합니다. 이번에는 AI로 7문항을 만들었습니다.</p></div>
+<div class="step"><span class="n">2</span><b>각자 평정</b><p>패널이 문항마다 1~5점을 매깁니다. 3점 이하는 이유를 적습니다.</p></div>
+<div class="step"><span class="n">3</span><b>결과 공유</b><p>평균, 흩어진 정도, 의견을 모두에게 보여 줍니다.</p></div>
+<div class="step loop"><span class="n">4</span><b>문항 고치기</b><p>낮은 점수의 이유를 반영해 문항을 고치거나 뺍니다.</p></div>
+<div class="step loop"><span class="n">5</span><b>다시 평정</b><p>고친 문항에 다시 점수를 매깁니다.</p></div>
+<div class="step"><span class="n">6</span><b>합의 확정</b><p>기준을 넘은 문항만 남깁니다.</p></div>
+</div>
+<p class="loopnote">4~5단계는 의견이 모일 때까지 되풀이합니다. 이번에는 2번 평정했습니다.</p>
+<div class="facts">
+<div class="fact"><span>방법</span><strong>수정 델파이(실시간)</strong></div>
+<div class="fact"><span>패널</span><strong>초등교사 4명</strong></div>
+<div class="fact"><span>평정</span><strong>2라운드, 약 30분</strong></div>
+<div class="fact"><span>결과</span><strong>체크리스트 11개</strong></div>
+</div>
+</section>
 
-<h2>3. 1차 평정 결과</h2>
-<table>
-<tr><th>문항</th><th>내용</th><th class="c">김도용</th><th class="c">김하림</th><th class="c">이화수</th><th class="c">최보인</th><th class="c">평균</th><th class="c">판정</th></tr>
-<tr><td>실천 기준안</td><td>AI 수업 전에 학교 지침, 동학년 합의, 기기·접속 환경을 확인하고 조건을 갖춘 뒤 수업을 시작한다.</td><td class="c">4</td><td class="c">5</td><td class="c">4</td><td class="c">5</td><td class="c">4.5</td><td class="c ok">합의</td></tr>
-<tr><td>질문 1</td><td>수업에 쓸 AI 도구가 학교 지침과 이용 연령 기준에 맞나요?</td><td class="c">5</td><td class="c">2</td><td class="c">1</td><td class="c">5</td><td class="c">3.3</td><td class="c">재검토</td></tr>
-<tr><td>질문 2</td><td>우리 학년이 AI를 어느 단원에서, 어디까지 쓸지 함께 정했나요?</td><td class="c">5</td><td class="c">5</td><td class="c">1</td><td class="c">5</td><td class="c">4.0</td><td class="c">재검토</td></tr>
-<tr><td>질문 3</td><td>한 학급이 동시에 접속해도 기기와 무선망이 제대로 작동하나요?</td><td class="c">4</td><td class="c">4</td><td class="c">5</td><td class="c">5</td><td class="c">4.5</td><td class="c ok">합의</td></tr>
-<tr><td>지표 1</td><td>도구의 연령 기준과 약관을 확인하고, 만 14세 미만은 보호자 동의를 받는다.</td><td class="c">4</td><td class="c">5</td><td class="c">3</td><td class="c">5</td><td class="c">4.3</td><td class="c">재검토</td></tr>
-<tr><td>지표 2</td><td>학년 협의회에서 AI 활용 단원과 사용 약속을 정해 학급마다 똑같이 적용한다.</td><td class="c">3</td><td class="c">3</td><td class="c">1</td><td class="c">3</td><td class="c">2.5</td><td class="c">재검토</td></tr>
-<tr><td>지표 3</td><td>수업 전날까지 로그인과 동시 접속을 시험하고, 종이 활동지를 준비한다.</td><td class="c">5</td><td class="c">3</td><td class="c">5</td><td class="c">–</td><td class="c">4.3</td><td class="c">재검토</td></tr>
-</table>
+<section>
+<h2>무엇을 합의로 보나요</h2>
+<p class="h2sub">5점 척도에서 4점 이상은 '적절하다'는 뜻입니다. 이번에는 네 명 모두 4점 이상을 준 문항만 합의로 보았습니다. 아래 그림에서 파란 띠가 합의 구간입니다.</p>
+<div class="legend"><span><i class="p1"></i>김도용</span><span><i class="p2"></i>김하림</span><span><i class="p3"></i>이화수</span><span><i class="p4"></i>최보인</span></div>
+<div class="rule">
+<div class="rulebox"><h3>합의된 예: 2차 보호자 동의</h3><div class="scale" data-s="5,5,5,5"></div><p style="margin:0;font-size:14px;color:var(--sub)">네 점이 모두 파란 띠 안에 있고 한곳에 모였습니다.</p></div>
+<div class="rulebox"><h3>합의되지 않은 예: 1차 학교 지침</h3><div class="scale" data-s="5,2,1,5"></div><p style="margin:0;font-size:14px;color:var(--sub)">점수가 1점부터 5점까지 흩어졌습니다. 이유를 모아 문항을 고칩니다.</p></div>
+</div>
+</section>
 
-<h2>4. 2차 평정 결과</h2>
-<table>
-<tr><th>문항</th><th>수정 내용</th><th class="c">점수</th><th class="c">처리</th></tr>
-<tr><td>질문 1</td><td>교육부·교육청 지침과 개인정보 보호 기준을 바탕으로, 수업에 쓸 AI 도구를 교사가 미리 써 보고 판단했나요?</td><td class="c">5·5·5</td><td class="c ok">합의</td></tr>
-<tr><td>질문 2</td><td>동학년과 AI 활용 경험과 자료를 나누되, 쓸지 말지와 방법은 담임이 정했나요?</td><td class="c">5·4·1</td><td class="c">삭제</td></tr>
-<tr><td>지표 1</td><td>학교의 보호자 동의 여부를 확인하고, 없으면 동의를 받은 뒤 사용한다.</td><td class="c">5·5·5·5</td><td class="c ok">합의</td></tr>
-<tr><td>지표 2</td><td>학생 AI 사용 약속(출처 표시, 결과 확인)을 학년이 함께 정하고, 학급 상황에 맞게 적용한다.</td><td class="c">5·5·5</td><td class="c ok">합의</td></tr>
-<tr><td>지표 3</td><td>접속 문제에 대비해 종이 활동지 등 대체 수업(플랜B)을 준비해 둔다.</td><td class="c">5·5·5</td><td class="c ok">합의</td></tr>
-</table>
+<section>
+<h2>주제별로 점수가 모인 과정</h2>
+<p class="h2sub">토의는 네 가지 주제로 모였습니다. 점 하나가 선생님 한 명의 점수입니다. 라운드를 거치며 점이 파란 띠 안으로 모이는지 보시면 됩니다.</p>
+<div id="topics"></div>
+</section>
 
-<h2>5. 통계 지표와 엄밀성</h2>
-<table><tr><th class="c">라운드</th><th>문항</th><th class="c">n</th><th class="c">평균</th><th class="c">표준편차</th><th class="c">중앙값</th><th class="c">변이계수</th><th class="c">CVR</th><th class="c">합의도</th><th class="c">수렴도</th><th class="c">판정</th></tr><tr><td class='c'>1차</td><td>실천 기준안</td><td class='c'>4</td><td class='c'>4.50</td><td class='c'>0.58</td><td class='c'>4.5</td><td class='c'>0.13</td><td class='c'>1.00</td><td class='c'>0.78</td><td class='c'>0.5</td><td class='c ok'>합의</td></tr><tr><td class='c'>1차</td><td>질문1 학교 지침·연령</td><td class='c'>4</td><td class='c'>3.25</td><td class='c'>2.06</td><td class='c'>3.5</td><td class='c'>0.63</td><td class='c'>0.00</td><td class='c'>0.07</td><td class='c'>1.625</td><td class='c'>미합의</td></tr><tr><td class='c'>1차</td><td>질문2 동학년 단원 협의</td><td class='c'>4</td><td class='c'>4.00</td><td class='c'>2.00</td><td class='c'>5</td><td class='c'>0.50</td><td class='c'>0.50</td><td class='c'>0.80</td><td class='c'>0.5</td><td class='c'>미합의</td></tr><tr><td class='c'>1차</td><td>질문3 기기·무선망</td><td class='c'>4</td><td class='c'>4.50</td><td class='c'>0.58</td><td class='c'>4.5</td><td class='c'>0.13</td><td class='c'>1.00</td><td class='c'>0.78</td><td class='c'>0.5</td><td class='c ok'>합의</td></tr><tr><td class='c'>1차</td><td>지표1 보호자 동의</td><td class='c'>4</td><td class='c'>4.25</td><td class='c'>0.96</td><td class='c'>4.5</td><td class='c'>0.23</td><td class='c'>0.50</td><td class='c'>0.72</td><td class='c'>0.625</td><td class='c'>미합의</td></tr><tr><td class='c'>1차</td><td>지표2 학급 공통 적용</td><td class='c'>4</td><td class='c'>2.50</td><td class='c'>1.00</td><td class='c'>3</td><td class='c'>0.40</td><td class='c'>-1.00</td><td class='c'>0.83</td><td class='c'>0.25</td><td class='c'>미합의</td></tr><tr><td class='c'>1차</td><td>지표3 전날 접속 시험</td><td class='c'>3</td><td class='c'>4.33</td><td class='c'>1.15</td><td class='c'>5</td><td class='c'>0.27</td><td class='c'>0.33</td><td class='c'>0.80</td><td class='c'>0.5</td><td class='c'>미합의</td></tr><tr><td class='c'>2차</td><td>질문1 수정(학교지침+개인정보)</td><td class='c'>3</td><td class='c'>2.33</td><td class='c'>2.31</td><td class='c'>1</td><td class='c'>0.99</td><td class='c'>-0.33</td><td class='c'>-1.00</td><td class='c'>1</td><td class='c'>미합의</td></tr><tr><td class='c'>2차</td><td>질문1 재수정(상위지침+교사판단)</td><td class='c'>3</td><td class='c'>5.00</td><td class='c'>0.00</td><td class='c'>5</td><td class='c'>0.00</td><td class='c'>1.00</td><td class='c'>1.00</td><td class='c'>0</td><td class='c ok'>합의</td></tr><tr><td class='c'>2차</td><td>질문2 수정(공유)</td><td class='c'>4</td><td class='c'>3.00</td><td class='c'>1.63</td><td class='c'>3</td><td class='c'>0.54</td><td class='c'>-0.50</td><td class='c'>0.67</td><td class='c'>0.5</td><td class='c'>미합의</td></tr><tr><td class='c'>2차</td><td>질문2 재수정(담임 결정)</td><td class='c'>3</td><td class='c'>3.33</td><td class='c'>2.08</td><td class='c'>4</td><td class='c'>0.62</td><td class='c'>0.33</td><td class='c'>0.50</td><td class='c'>1</td><td class='c'>미합의</td></tr><tr><td class='c'>2차</td><td>지표1 보호자 동의</td><td class='c'>4</td><td class='c'>5.00</td><td class='c'>0.00</td><td class='c'>5</td><td class='c'>0.00</td><td class='c'>1.00</td><td class='c'>1.00</td><td class='c'>0</td><td class='c ok'>합의</td></tr><tr><td class='c'>2차</td><td>지표2 약속·학급 적용</td><td class='c'>3</td><td class='c'>5.00</td><td class='c'>0.00</td><td class='c'>5</td><td class='c'>0.00</td><td class='c'>1.00</td><td class='c'>1.00</td><td class='c'>0</td><td class='c ok'>합의</td></tr><tr><td class='c'>2차</td><td>지표3 플랜B</td><td class='c'>3</td><td class='c'>5.00</td><td class='c'>0.00</td><td class='c'>5</td><td class='c'>0.00</td><td class='c'>1.00</td><td class='c'>1.00</td><td class='c'>0</td><td class='c ok'>합의</td></tr></table>
-<table>
-<tr><th style="width:150px">산출 방법</th><td>표준편차는 표본 표준편차(n−1). 변이계수 = 표준편차/평균. CVR = (4점 이상 응답 수 − n/2)/(n/2). 합의도 = 1 − (Q3 − Q1)/중앙값. 수렴도 = (Q3 − Q1)/2.</td></tr>
-<tr><th>판정 기준</th><td>전원 4점 이상(CVR 1.00)을 합의로 판정. 참고 기준: 변이계수 0.50 이하, 합의도 0.75 이상, 수렴도 0.50 이하.</td></tr>
-<tr><th>연구 성격</th><td>5점 척도 평정(양적)과 의견 서술(질적)을 함께 쓴 혼합형 델파이. 수치는 문항 판정에, 의견은 문항 수정에 사용.</td></tr>
-<tr><th>엄밀성 점검</th><td>
-○ 반복 평정과 피드백: 2라운드 실시, 라운드마다 평균·판정·의견 공유<br>
-○ 안정성: 재평정 문항 중 지표 1은 표준편차 0.96 → 0.00, 변이계수 0.23 → 0.00으로 수렴<br>
-○ 익명성: 대화방에서 실명으로 응답하여 확보하지 못함<br>
-○ 패널 규모: 4명으로 일반적 권고(10명 이상)에 못 미침. CVR 최소값 표(Lawshe)는 5명부터 제시되어 전원 일치 기준을 적용<br>
-○ 결측: 2차 일부 문항은 3명만 응답, 1차 지표 3은 1명 미응답<br>
-○ 응답 대리: 1차 김도용 점수는 진행자가 대신 입력(이후 2차에서 본인이 질문 1에 1점으로 수정 응답)<br>
-○ 최종 확인: 17개→11개 체크리스트는 1명 의견으로 조정하고 재평정하지 않음
-</td></tr></table>
-<h2>6. 패널 의견</h2>
-<div class="voice"><h3>① 어떤 지침을 따를까</h3><ul>
-<li>김하림: 학교마다 AI 지침이 다르면 보편성이 떨어진다. 이용 연령은 업체와 국가 기준을 따를 수밖에 없다.</li>
-<li>이화수: 상위 기관 지침을 따르거나 교사 자율권을 보장해야 한다. 학교마다 다르면 민원도 많다.</li>
-<li>김도용: 진부하다. 중요한 기준이 되기 어렵다.</li>
-<li>최보인: 개인정보 보호 기준이 가장 기본이다.</li></ul>
-<div class="r">→ 학교 지침 대신 상위 지침, 개인정보 보호 기준, 교사 판단</div></div>
-<div class="voice"><h3>② 동학년 협의와 교사 자율성</h3><ul>
-<li>김하림: 스스로 만들 산출물과 AI와 함께 만들 산출물을 맞춰 두면 평가에 도움이 된다.</li>
-<li>최보인: 담임 자율성이 필요하다. 공유하며 의견을 듣는 과정은 필요하다.</li>
-<li>이화수: 필요하면 쓰고 아니면 안 쓰는 것. 동학년 안에서도 디지털 역량이 다르다.</li>
-<li>김도용: 합의보다 자율성이 중요하다. 지침으로 정할 일이 아니다.</li></ul>
-<div class="r">→ 동학년 합의 항목 삭제, '학생 스스로 할 부분과 AI와 함께할 부분 나누기'로 대체</div></div>
-<div class="voice"><h3>③ 보호자 동의</h3><ul>
-<li>김도용: 법이 중요하다.</li>
-<li>최보인: 법적 의무다. 절차를 간소화하는 정책 보완이 필요하다.</li>
-<li>김하림: 상위 지침을 따르는 것이 안전하다.</li>
-<li>이화수: 입학할 때 미리 받아 두자.</li></ul>
-<div class="r">→ 전원 5점 합의</div></div>
-<div class="voice"><h3>④ 접속 점검과 플랜B</h3><ul>
-<li>김하림: 로그인 환경 점검은 학기 전 정보부나 교육청이 할 일이고, 교사는 대체 자료와 플랜B 수업을 준비한다.</li></ul>
-<div class="r">→ 플랜B 준비로 수정, 전원 합의</div></div>
-<div class="voice"><h3>⑤ 최종 체크리스트</h3><ul>
-<li>김도용: 결과물은 구체적인 체크리스트여야 한다. 신규 교사부터 디지털이 어려운 교사까지 아우를 것.</li>
-<li>이화수: 17개 초안에서 6개 삭제, 개인정보 항목 수정.</li></ul>
-<div class="r">→ 6영역 11개 항목 확정</div></div>
+<section>
+<h2>통계로 본 합의 정도</h2>
+<p class="h2sub">점수를 매긴 양적 자료와 이유를 적은 질적 자료를 함께 쓴 혼합형 델파이입니다. 숫자로는 합의 여부를 판정하고, 의견으로는 문항을 고쳤습니다.</p>
+<div class="terms">
+<div class="term"><b>평균</b>점수의 평균입니다. <small>4 이상이면 대체로 적절</small></div>
+<div class="term"><b>표준편차</b>점수가 흩어진 정도입니다. <small>0에 가까울수록 의견이 모임</small></div>
+<div class="term"><b>변이계수</b>표준편차를 평균으로 나눈 값입니다. <small>0.5 이하면 안정</small></div>
+<div class="term"><b>CVR(내용타당도 비율)</b>4점 이상 준 사람 비율을 −1~1로 바꾼 값입니다. <small>1이면 전원 적절</small></div>
+<div class="term"><b>합의도</b>1 − (사분위 범위 ÷ 중앙값)입니다. <small>0.75 이상이면 합의</small></div>
+<div class="term"><b>수렴도</b>사분위 범위의 절반입니다. <small>0.5 이하면 수렴</small></div>
+</div>
+<div class="scroll"><table id="stat"></table></div>
+</section>
 
-<h2>7. 최종 체크리스트</h2>
-<div class="check">
-<img src="checklist.png" alt="수업 준비 단계 실천 기준 체크리스트">
-<table>
-<tr><th>영역</th><th>확인 항목</th></tr>
-<tr><td rowspan="2">지침·안전</td><td>쓰려는 AI 도구의 이용 연령을 확인했나요?</td></tr>
-<tr><td>학생 개인정보를 넣어도 되는 프로그램인지 확인했나요?</td></tr>
-<tr><td rowspan="3">도구 익히기</td><td>수업에서 쓸 질문을 내가 먼저 AI에 넣어 보고 답을 확인했나요?</td></tr>
-<tr><td>AI가 틀리거나 부적절한 답을 낼 때 어떻게 할지 정해 두었나요?</td></tr>
-<tr><td>학생 대화 기록을 볼 수 있는 교육용 도구인지 확인했나요?</td></tr>
-<tr><td rowspan="2">수업 계획</td><td>이 차시 목표에 AI가 꼭 필요한지 생각해 보았나요?</td></tr>
-<tr><td>학생이 스스로 생각할 부분과 AI와 함께할 부분을 나누어 두었나요?</td></tr>
-<tr><td>학생 준비</td><td>학생과 AI 사용 약속을 정했나요?</td></tr>
-<tr><td rowspan="2">기기·환경</td><td>반 전체가 동시에 접속해도 되는지 미리 시험해 보았나요?</td></tr>
-<tr><td>접속이 안 될 때 쓸 플랜B를 준비했나요?</td></tr>
-<tr><td>도움받기</td><td>막힐 때 물어볼 사람을 알고 있나요?</td></tr>
-</table></div>
+<section>
+<h2>최종 체크리스트</h2>
+<p class="h2sub">신규 선생님부터 디지털이 어려운 선생님까지 그대로 따라 할 수 있도록 6영역 11개 항목으로 정리했습니다. 수업 전에 직접 체크해 보세요.</p>
+<div class="prog"><span id="cnt">0 / 11 확인</span><div class="bar"><div id="bar"></div></div></div>
+<div id="ck"></div>
+</section>
 
-<footer>읽걷쓰 AI 기준안 · 수업 준비 모둠</footer>
-</main></body></html>
+<section>
+<h2>이번 델파이의 제한점</h2>
+<ul class="limits">
+<li>대화방에서 실명으로 응답하여 익명성을 확보하지 못했습니다.</li>
+<li>패널이 4명으로 일반적으로 권하는 규모(10명 이상)보다 작습니다.</li>
+<li>2차 일부 문항은 3명만 응답했습니다.</li>
+<li>1차 김도용 점수는 진행자가 대신 입력했고, 2차에서 본인이 다시 응답했습니다.</li>
+<li>최종 11개 항목은 다시 평정하지 않았습니다.</li>
+</ul>
+<p class="h2sub">정식 연구로 이어 가려면 익명 평정, 패널 확대, 3라운드 이상의 평정이 필요합니다.</p>
+</section>
+
+<footer>읽걷쓰 AI 기준안 수업 준비 모둠</footer>
+</main>
+<script>
+const NAMES=['김도용','김하림','이화수','최보인'];
+function scale(el,s){
+  const pos=v=>((v-1)/4*92+4)+'%';
+  let h='<div class="axis"></div><div class="ok" style="left:'+pos(4)+';right:1%"></div>';
+  for(let v=1;v<=5;v++)h+='<span class="tick" style="left:'+pos(v)+'">'+v+'</span>';
+  const seen={};
+  s.forEach((v,i)=>{if(v===null)return;const k=seen[v]=(seen[v]||0)+1;const off=(k-1)*14-((s.filter(x=>x===v).length-1)*7);
+    h+='<span class="dot p'+(i+1)+'" style="left:calc('+pos(v)+' + '+off+'px)" title="'+NAMES[i]+' '+v+'점">'+NAMES[i][1]+'</span>'});
+  el.innerHTML=h;el.setAttribute('role','img');el.setAttribute('aria-label',s.map((v,i)=>v===null?'':NAMES[i]+' '+v+'점').filter(Boolean).join(', '));
+}
+function st(s){const a=s.filter(v=>v!==null),n=a.length,m=a.reduce((x,y)=>x+y,0)/n,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(n-1));return {n,m,sd,ok:a.every(v=>v>=4)}}
+const T=[
+{t:'① 어떤 지침을 따를까',d:'수업에 쓸 AI 도구가 지켜야 할 기준을 무엇으로 삼을지 다루었습니다.',
+ r:[['1차 원안','수업에 쓸 AI 도구가 학교 지침과 이용 연령 기준에 맞나요?',[5,2,1,5]],
+    ['2차 수정','사용하려는 AI 도구가 학교 지침과 개인정보 보호 기준에 맞는지 확인했나요?',[1,null,1,5]],
+    ['2차 재수정','교육부·교육청 지침과 개인정보 보호 기준을 바탕으로, 수업에 쓸 AI 도구를 교사가 미리 써 보고 판단했나요?',[null,5,5,5]]],
+ v:[['김하림','학교마다 AI 지침이 다르면 보편성이 떨어진다. 이용 연령은 업체와 국가 기준을 따를 수밖에 없다.'],['이화수','상위 기관 지침을 따르거나 교사 자율권을 보장해야 한다. 학교마다 다르면 민원도 많다.'],['김도용','진부하다. 중요한 기준이 되기 어렵다.'],['최보인','개인정보 보호 기준이 가장 기본이다.']],
+ c:'학교 지침은 빼고 상위 지침, 개인정보 보호, 교사의 직접 판단으로 바꾸었습니다. 체크리스트에는 이용 연령과 개인정보 항목으로 남았습니다.'},
+{t:'② 동학년 협의와 교사 자율성',d:'동학년이 AI 활용 단원과 방법을 함께 정해야 하는지 다루었습니다. 의견이 가장 크게 갈린 주제입니다.',
+ r:[['1차 원안','우리 학년이 AI를 어느 단원에서, 어디까지 쓸지 함께 정했나요?',[5,5,1,5]],
+    ['2차 수정','우리 학년이 AI를 쓰려는 단원과 방법을 서로 나누었나요?',[3,5,1,3]],
+    ['2차 재수정','동학년과 경험과 자료를 나누되, 쓸지 말지와 방법은 담임이 정했나요?',[null,5,1,4]]],
+ v:[['김하림','스스로 만들 산출물과 AI와 함께 만들 산출물을 맞춰 두면 평가에 도움이 된다.'],['최보인','담임 자율성이 필요하다. 공유하며 의견을 듣는 과정은 필요하다.'],['이화수','필요하면 쓰고 아니면 안 쓰는 것. 동학년 안에서도 디지털 역량이 다르다.'],['김도용','합의보다 자율성이 중요하다. 지침으로 정할 일이 아니다.']],
+ c:'세 번 고쳐도 합의되지 않아 문항을 뺐습니다. 대신 수업의 질을 높이는 "학생이 스스로 할 부분과 AI와 함께할 부분 나누기"를 넣었습니다.'},
+{t:'③ 보호자 동의',d:'AI 도구 사용 전 보호자 동의를 확인하는 문제를 다루었습니다.',
+ r:[['1차 원안','도구의 연령 기준과 약관을 확인하고, 만 14세 미만은 보호자 동의를 받는다.',[4,5,3,5]],
+    ['2차 수정','학교의 보호자 동의 여부를 확인하고, 없으면 동의를 받은 뒤 사용한다.',[5,5,5,5]]],
+ v:[['김도용','법이 중요하다.'],['최보인','법적 의무다. 절차를 간소화하는 정책 보완이 필요하다.'],['김하림','상위 지침을 따르는 것이 안전하다.'],['이화수','입학할 때 미리 받아 두자.']],
+ c:'2차에서 네 명 모두 5점으로 합의했습니다. 입학할 때 한 번에 받아 두자는 제안이 나왔습니다.'},
+{t:'④ 접속 점검과 플랜B',d:'수업 중 기기나 접속 문제에 누가 어떻게 대비할지 다루었습니다.',
+ r:[['1차 원안','수업 전날까지 학생 계정 로그인과 동시 접속을 시험하고, 종이 활동지를 준비한다.',[5,3,5,null]],
+    ['2차 수정','접속 문제에 대비해 종이 활동지 등 대체 수업(플랜B)을 준비해 둔다.',[null,5,5,5]]],
+ v:[['김하림','로그인 환경 점검은 학기 전에 정보부나 교육청이 할 일이다. 교사는 대체 자료와 플랜B 수업을 준비한다.']],
+ c:'교사가 할 일은 플랜B 준비로 정리했고 2차에서 합의했습니다.'}];
+let h='';
+T.forEach(x=>{h+='<article class="topic"><div class="hd"><h3>'+x.t+'</h3><p>'+x.d+'</p></div><div class="rounds">';
+ x.r.forEach(r=>{const s=st(r[2]);const last=r===x.r[x.r.length-1];
+  const b=s.ok?'<span class="badge b-ok">합의</span>':(last&&x.t.startsWith('②')?'<span class="badge b-del">삭제</span>':'<span class="badge b-no">재검토</span>');
+  h+='<div class="rnd"><div class="lab"><b>'+r[0]+'</b></div><div><div class="scale" data-s="'+r[2].join(',')+'"></div></div><div class="stat">'+b+'<br>평균 '+s.m.toFixed(2)+' / 표준편차 '+s.sd.toFixed(2)+'<br>응답 '+s.n+'명</div><div class="q">'+r[1]+'</div></div>'});
+ h+='</div><div class="voices">'+x.v.map(v=>'<div class="voice"><b>'+v[0]+'</b><br>'+v[1]+'</div>').join('')+'</div><div class="conc">'+x.c+'</div></article>'});
+document.getElementById('topics').innerHTML=h;
+document.querySelectorAll('.scale').forEach(e=>scale(e,e.dataset.s.split(',').map(v=>v===''?null:+v)));
+const S=[['1차','실천 기준안',4,4.50,0.58,4.5,0.13,1.00,0.78,0.5,1],['1차','질문1 학교 지침·연령',4,3.25,2.06,3.5,0.63,0.00,0.07,1.625,0],['1차','질문2 동학년 단원 협의',4,4.00,2.00,5,0.50,0.50,0.80,0.5,0],['1차','질문3 기기·무선망',4,4.50,0.58,4.5,0.13,1.00,0.78,0.5,1],['1차','지표1 보호자 동의',4,4.25,0.96,4.5,0.23,0.50,0.72,0.625,0],['1차','지표2 학급 공통 적용',4,2.50,1.00,3,0.40,-1.00,0.83,0.25,0],['1차','지표3 전날 접속 시험',3,4.33,1.15,5,0.27,0.33,0.80,0.5,0],['2차','질문1 수정',3,2.33,2.31,1,0.99,-0.33,-1.00,1,0],['2차','질문1 재수정',3,5.00,0.00,5,0.00,1.00,1.00,0,1],['2차','질문2 수정',4,3.00,1.63,3,0.54,-0.50,0.67,0.5,0],['2차','질문2 재수정',3,3.33,2.08,4,0.62,0.33,0.50,1,0],['2차','지표1 보호자 동의',4,5.00,0.00,5,0.00,1.00,1.00,0,1],['2차','지표2 약속·학급 적용',3,5.00,0.00,5,0.00,1.00,1.00,0,1],['2차','지표3 플랜B',3,5.00,0.00,5,0.00,1.00,1.00,0,1]];
+document.getElementById('stat').innerHTML='<tr><th class="c">라운드</th><th>문항</th><th class="c">응답</th><th class="c">평균</th><th class="c">표준편차</th><th class="c">중앙값</th><th class="c">변이계수</th><th class="c">CVR</th><th class="c">합의도</th><th class="c">수렴도</th><th class="c">판정</th></tr>'+S.map(r=>'<tr><td class="c">'+r[0]+'</td><td>'+r[1]+'</td><td class="c">'+r[2]+'</td><td class="c">'+r[3].toFixed(2)+'</td><td class="c">'+r[4].toFixed(2)+'</td><td class="c">'+r[5]+'</td><td class="c">'+r[6].toFixed(2)+'</td><td class="c">'+r[7].toFixed(2)+'</td><td class="c">'+r[8].toFixed(2)+'</td><td class="c">'+r[9]+'</td><td class="c">'+(r[10]?'<span class="badge b-ok">합의</span>':'<span class="badge b-no">미합의</span>')+'</td></tr>').join('');
+const C=[['지침·안전',['쓰려는 AI 도구의 이용 연령(만 14세 미만 등)을 확인했나요?','학생 개인정보를 넣어도 되는 프로그램인지 확인했나요?']],['도구 익히기',['수업에서 쓸 질문을 내가 먼저 AI에 넣어 보고 답을 확인했나요?','AI가 틀리거나 부적절한 답을 낼 때 어떻게 할지 정해 두었나요?','학생 대화 기록을 볼 수 있는 교육용 도구인지 확인했나요?']],['수업 계획',['이 차시 목표에 AI가 꼭 필요한지 생각해 보았나요?','학생이 스스로 생각할 부분과 AI와 함께할 부분을 나누어 두었나요?']],['학생 준비',['학생과 AI 사용 약속(먼저 생각하기, 결과 확인하기, 출처 쓰기)을 정했나요?']],['기기·환경',['반 전체가 동시에 접속해도 되는지 미리 시험해 보았나요?','접속이 안 될 때 쓸 종이 활동지 등 플랜B를 준비했나요?']],['도움받기',['막힐 때 물어볼 사람(정보부장, 동학년 선생님)을 알고 있나요?']]];
+document.getElementById('ck').innerHTML=C.map(a=>'<div class="ck"><div class="area">'+a[0]+'</div><ul>'+a[1].map(q=>'<li><label><input type="checkbox"><span>'+q+'</span></label></li>').join('')+'</ul></div>').join('');
+const upd=()=>{const n=document.querySelectorAll('#ck input:checked').length;document.getElementById('cnt').textContent=n+' / 11 확인';document.getElementById('bar').style.width=(n/11*100)+'%'};
+document.querySelectorAll('#ck input').forEach(i=>i.addEventListener('change',upd));
+</script>
+</body></html>
