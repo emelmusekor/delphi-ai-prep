@@ -35,7 +35,7 @@ h3{font-size:18px;margin:0 0 6px}
 .rulebox{background:#fff;border:1px solid var(--line);padding:16px}
 .rulebox h3{font-size:16px}
 /* 점 그래프 */
-.scale{position:relative;height:52px;margin:4px 0}
+.scale{position:relative;height:52px;margin:4px 12px}
 .scale .axis{position:absolute;left:0;right:0;top:22px;height:2px;background:var(--line)}
 .scale .ok{position:absolute;top:8px;height:30px;background:var(--sky);border-left:2px dashed var(--navy)}
 .scale .tick{position:absolute;top:36px;font-size:11.5px;color:var(--sub);transform:translateX(-50%)}
@@ -81,7 +81,18 @@ td.c,th.c{text-align:center;white-space:nowrap}
 .limits li{margin-bottom:4px}
 footer{margin-top:60px;border-top:1px solid var(--line);padding-top:12px;font-size:13px;color:var(--sub)}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
-@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.facts,.terms{grid-template-columns:1fr 1fr}.rule,.voices{grid-template-columns:1fr}.rnd{grid-template-columns:1fr}.stat{text-align:left}.ck{grid-template-columns:1fr}h1{font-size:27px}}
+@media(max-width:760px){
+main{padding:28px 16px 70px}h1{font-size:25px}h2{font-size:20px;margin-top:48px}body{font-size:15.5px}
+.flow{grid-template-columns:1fr}.step{border-left:1px solid var(--line)}
+.facts,.terms{grid-template-columns:1fr 1fr}.rule,.voices{grid-template-columns:1fr}
+.topic>.hd,.rounds{padding-left:14px;padding-right:14px}.voices{padding:10px 14px 6px}.conc{margin:6px 14px 14px}
+.rnd{grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0}
+.rnd .lab{grid-column:1;grid-row:1}.rnd .stat{grid-column:2;grid-row:1;text-align:right}
+.rnd>div:nth-child(2){grid-column:1/3;grid-row:2}.rnd .q{grid-column:1/3;grid-row:3;margin-top:0}
+.ck{grid-template-columns:1fr}.ck .area{padding:10px 14px}
+.dot{width:20px;height:20px;font-size:10px}
+#stat{font-size:12.5px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main>
 
